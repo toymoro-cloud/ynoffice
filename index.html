@@ -186,7 +186,7 @@ dialog h2{display:flex;justify-content:space-between;align-items:center}
 
 <header>
  <div>
-  <div class="logo">영남 도우미 <small>v7.9</small></div>
+  <div class="logo">영남 도우미</div><!-- build v8.0 -->
   <div class="subtitle" id="subtitle"></div>
  </div>
  <div class="actions">
@@ -197,7 +197,7 @@ dialog h2{display:flex;justify-content:space-between;align-items:center}
 
 <div id="cloudGate" style="display:none;position:fixed;inset:0;background:#e2e8f0;z-index:9999;align-items:center;justify-content:center">
  <div class="panel" style="max-width:440px;width:90%;text-align:center">
-  <h2>영남 수익률 계산기</h2>
+  <h2>영남 도우미</h2>
   <div id="cloudMsg" class="info" style="white-space:pre-line;text-align:left"></div>
   <div class="actions" style="justify-content:center;margin-top:14px">
    <button id="cloudLogin" class="green" hidden>Google 계정으로 로그인</button>
@@ -216,7 +216,7 @@ dialog h2{display:flex;justify-content:space-between;align-items:center}
   <button data-page="list">실적관리</button>
   <button data-page="calc">매출분할 계산기</button>
   <button data-page="monthly">월별 실적</button>
-  <button data-page="move">타견적생성</button>
+  <button data-page="move">타견적 생성기</button>
  </div>
 </nav>
 
@@ -472,11 +472,12 @@ dialog h2{display:flex;justify-content:space-between;align-items:center}
 <!-- ================= 설정 ================= -->
 <div id="pMove" class="page" hidden>
 <section class="panel">
-<h2>타견적생성</h2>
+<h2>타견적 생성기</h2>
+<div class="warning" style="margin-top:0">시뮬레이션으로 자동 생성되는 파일입니다. <b>파일 확인 필수</b> · 내려받은 뒤 내용을 꼭 확인하세요.</div>
 <p class="note">두 견적서를 첨부한 뒤 고객사명과 단가를 확인하고 <b>타견적 엑셀 다운로드</b>를 누르세요.</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:15px">
-<label class="field" style="padding:16px;background:#f0f6ff;border-radius:12px">① 우리 회사 견적서 · XLS 또는 XLSX<input type="file" id="mvSrc" accept=".xls,.xlsx"><select id="mvSourceSheet" hidden disabled aria-label="원본 시트"></select></label>
-<label class="field" style="padding:16px;background:#ebf8f4;border-radius:12px">② 타사 견적서 양식 · XLSX<input id="mvDst" type="file" accept=".xlsx"><select id="mvTargetSheet" hidden disabled aria-label="대상 시트"></select></label>
+<label class="field" style="padding:16px;background:#f0f6ff;border-radius:12px">① 우리 회사 견적서 · XLS 또는 XLSX (끌어다 놓기 가능)<input type="file" id="mvSrc" accept=".xls,.xlsx"><select id="mvSourceSheet" hidden disabled aria-label="원본 시트"></select></label>
+<label class="field" style="padding:16px;background:#ebf8f4;border-radius:12px">② 타사 견적서 양식 · XLSX (끌어다 놓기 가능)<input id="mvDst" type="file" accept=".xlsx"><select id="mvTargetSheet" hidden disabled aria-label="대상 시트"></select></label>
 </div>
 <div id="mvInfo" role="status" class="note" style="margin:14px 0"></div>
 <div class="stats" id="mvStats"></div>
@@ -576,7 +577,6 @@ dialog h2{display:flex;justify-content:space-between;align-items:center}
     <li>BRIS에서 수주 목록 화면이나 사업별 예결산표 화면을 띄웁니다.</li>
     <li>즐겨찾기 막대의 「BRIS 읽기」를 누릅니다. 「읽었습니다」가 나오면 복사된 것입니다.</li>
     <li>이 계산기 실적 관리에서 「BRIS 수주코드 대조」를 누르면 바로 대조됩니다. 목록은 수주코드·수행팀·세금계산서를, 예결산표는 매출·비용을 비교합니다. (처음 한 번 「클립보드 보기」 허용을 물으면 「허용」)</li>
-    <li><b>v6.3부터 예결산표도 읽습니다. 예전에 끌어다 놓은 「BRIS 읽기」는 지우고 새로 끌어다 놓으세요.</b></li>
    </ol>
    <div class="note">BRIS 화면의 표를 읽어 클립보드에 복사만 합니다. BRIS에 아무것도 설치하거나 바꾸지 않고, 어디로도 전송하지 않습니다. 목록이 여러 쪽이면 쪽마다 눌러 주세요.</div>
   </div>
@@ -3592,7 +3592,7 @@ if(nh&&hit){for(var j=0;j<c.length-1;j++)if(c[j].replace(/\\s/g,'')==='수주코
 if(nh&&!head)head=c;if(hit){var key=c.join('\\t');if(!seen[key]){seen[key]=1;rows.push(c)}}}}
 if(rows.length){
 var t='#BRIS-LIST v1\\t'+H+'\\t'+new Date().toISOString()+'\\n'+(head?head.join('\\t')+'\\n':'')+rows.map(function(r){return r.join('\\t')}).join('\\n');
-copyT(t,function(ok){alert(ok?'BRIS 목록 '+rows.length+'건을 읽었습니다.\\n수익률 계산기 실적 관리에서 「① BRIS 수주목록 대조」를 누르세요.':'복사에 실패했습니다. 다시 눌러 주세요.')});return}
+copyT(t,function(ok){alert(ok?'BRIS 목록 '+rows.length+'건을 읽었습니다.\\n영남 도우미 실적 관리에서 「① BRIS 수주목록 대조」를 누르세요.':'복사에 실패했습니다. 다시 눌러 주세요.')});return}
 var code=null,txt='',origin=location.origin;
 for(var k=0;k<docs.length;k++){var u='';try{u=docs[k].location.href;if(/bris/i.test(docs[k].location.hostname))origin=docs[k].location.origin}catch(e){}
 var m=u.match(/budget\\/(\\d{4}-\\d{2,5})/)||u.match(/barcode=(\\d{4}-\\d{2,5})/)||u.match(/[\\/=](\\d{4}-\\d{2,5})(?:[\\/?&#]|$)/);if(m&&!code)code=m[1];
@@ -3609,7 +3609,7 @@ var budgetGrid=function(table){var rows=Array.from(table.rows).filter(function(r
 var budgetFrom=function(d){var g=null,tables=d.querySelectorAll('table');for(var ti=0;ti<tables.length;ti++){var gg=budgetGrid(tables[ti]);if(gg.some(function(r){return r.filter(function(c){return c==='금액'}).length>=2&&r.indexOf('항목')>=0})&&gg.filter(function(r){return r.find(function(c){return c!==''})==='합계'}).length>=2){g=gg;break}}
 if(!g)return null;var bt=(d.body?(d.body.innerText||d.body.textContent):'').replace(/[ \\t]+/g,' ');var hm=bt.match(new RegExp(code.replace('-','\\\\-')+'\\\\s*[·•ㆍ]\\\\s*([^\\\\n]+)'));var nm=hm?hm[1].replace(/\\s*수행팀.*$/,'').trim():'';var tm=bt.match(/수행팀\\s*([^\\s·]+)/);
 return '#BRIS-BUDGET v1\\t'+H+'\\t'+new Date().toISOString()+'\\n'+code+'\\t'+nm+'\\t'+(tm?tm[1]:'')+'\\n'+g.map(function(r){return r.join('\\t')}).join('\\n')};
-var budDone='예결산표를 읽었습니다: '+code+'\\n수익률 계산기 실적 관리에서 「② 예결산표 가져오기」를 누르세요.';
+var budDone='예결산표를 읽었습니다: '+code+'\\n영남 도우미 실적 관리에서 「② 예결산표 가져오기」를 누르세요.';
 for(var k=0;k<docs.length;k++){var bt0=budgetFrom(docs[k]);if(bt0){if(box)box.remove();box=null;copyT(bt0,function(ok){alert(ok?budDone:'복사에 실패했습니다. 다시 눌러 주세요.')});return}}
 say('BRIS 읽기: '+code+' 예결산표를 받는 중…');
 get(origin+'/v2/salesproject/budget/'+encodeURIComponent(code)).then(function(h){var t=budgetFrom(new DOMParser().parseFromString(h,'text/html'));if(!t)throw Error('예결산표 표를 찾지 못함');finish(t,budDone)}).catch(function(e){say('예결산표를 받지 못했습니다 ('+e.message+').\\n예결산표 화면을 연 뒤 다시 눌러 주세요.')});
@@ -3620,7 +3620,7 @@ function renderBm(){
  $("bmAdd").hidden=on;$("bmDel").hidden=!on;$("bmArea").hidden=!on;
  $("bmLink").href=bmHref();
  $("bmState").className=on?"success":"info";
- $("bmState").textContent=on?"BRIS 대조 북마클릿 사용 중 · 아래 「BRIS 읽기」 버튼을 크롬 즐겨찾기 막대로 끌어다 놓으세요(처음 한 번만).\nv6.9에서 내용이 바뀌었습니다. 예전 「BRIS 읽기」는 지우고 새로 끌어다 놓으세요.\n· 수주 목록(수주코드 메인) 화면에서 누르면 → 실적 관리 「① BRIS 수주목록 대조」\n· 예결산표 화면에서 누르면 → 실적 관리 「② 예결산표 가져오기」":"사용 안 함 · 「북마클릿 추가하기」를 누르면 BRIS 수주 목록과 예결산표를 한 번에 읽어 오는 버튼이 나옵니다.";
+ $("bmState").textContent=on?"BRIS 대조 북마클릿 사용 중 · 아래 「BRIS 읽기」 버튼을 크롬 즐겨찾기 막대로 끌어다 놓으세요(처음 한 번만).\n예전에 끌어다 놓은 「BRIS 읽기」가 있으면 지우고 새로 끌어다 놓으세요.\n· 수주 목록(수주코드 메인) 화면에서 누르면 → 실적 관리 「① BRIS 수주목록 대조」\n· 예결산표 화면에서 누르면 → 실적 관리 「② 예결산표 가져오기」":"사용 안 함 · 「북마클릿 추가하기」를 누르면 BRIS 수주 목록과 예결산표를 한 번에 읽어 오는 버튼이 나옵니다.";
 }
 $("bmAdd").onclick=()=>{try{localStorage.setItem(BM_KEY,"1")}catch{}renderBm();toast("「BRIS 읽기」 버튼을 즐겨찾기 막대로 끌어다 놓으세요.")};
 $("bmDel").onclick=()=>{
@@ -3764,7 +3764,7 @@ function makeMonthSheet(wb,m,rows,orgKey=org){
 async function exportExcel(annual){
  try{
   await loadExcelJS();
-  const wb=new ExcelJS.Workbook();wb.creator="영남 수익률 계산기";wb.created=new Date();wb.calcProperties.fullCalcOnLoad=true;
+  const wb=new ExcelJS.Workbook();wb.creator="영남 도우미";wb.created=new Date();wb.calcProperties.fullCalcOnLoad=true;
   const y=yearOf(),tab=ORGS[org];
   let name;
   if(!annual){
@@ -4645,17 +4645,7 @@ function quoteCalc(data,rate){
   }
   const replace=(n,k,v,formula)=>put(rows.get(n),k,v,formula);
   const originalTitle=String(cell(s,'A1')||'견적서');
-  const MARK='내부 검토용 · 실제 타사 견적 아님';
-  if(!originalTitle.includes(MARK))replace(1,'A',originalTitle+'  ('+MARK+')');
-  /* 인쇄할 때도 모든 쪽 머리글에 표시 (셀·수식 위치는 그대로) */
-  {const ns=doc.documentElement.namespaceURI,ws=doc.documentElement;let hf=tags(doc,'headerFooter')[0];
-   if(!hf){hf=doc.createElementNS(ns,'headerFooter');
-    const after=['pageSetup','pageMargins','printOptions'].map(k=>tags(doc,k)[0]).find(Boolean);
-    const before=['rowBreaks','colBreaks','customProperties','cellWatches','ignoredErrors','smartTags','drawing','legacyDrawing','legacyDrawingHF','picture','oleObjects','controls','webPublishItems','tableParts','extLst'].map(k=>tags(doc,k).find(e=>e.parentNode===ws)).find(Boolean);
-    if(after)after.after(hf);else if(before)ws.insertBefore(hf,before);else ws.append(hf)}
-   for(const k of ['oddHeader','evenHeader','firstHeader'])for(const e of tags(hf,k))e.remove();
-   const oh=doc.createElementNS(ns,'oddHeader');oh.textContent='&C&"-,Bold"'+MARK;hf.insertBefore(oh,hf.firstChild);
-   hf.removeAttribute('differentOddEven');hf.removeAttribute('differentFirst')}
+  if(!originalTitle.includes('내부'))replace(1,'A',originalTitle+'  (내부 시뮬레이션용)');
   const client=$('mvClient').value;
   for(const [k,v] of [[2,client],[3,$('mvTerm').value],[4,$('mvDate').value]])if(v!==String(cell(s,'C'+k)))replace(k,'C',v);
   replace(5,'C',t.total,'D'+(end+1));
@@ -4725,9 +4715,24 @@ function quoteCalc(data,rate){
   if(wraps.size)z['xl/styles.xml']=serialize(styles);z[key]=serialize(doc);z['xl/workbook.xml']=serialize(wb);return fflate.zipSync(z)
  }
  save.onclick=()=>{if(!plan||save.disabled)return;try{
-  const data=make(plan);download(new Blob([data],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),'내부검토용_'+(plan.title||'견적이관').slice(0,50)+'.xlsx')
+  const data=make(plan);download(new Blob([data],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),'내부시뮬레이션_'+(plan.title||'견적이관').slice(0,50)+'.xlsx')
  }catch(e){info.className='error';info.textContent='엑셀 생성 오류 · '+e.message}};
 })();
+
+
+/* 파일 칸에 끌어다 놓기: 버튼만 있던 파일 선택 칸(타견적 생성기 ①②, 데이터 파일 불러오기, 백업 복원 등) */
+for(const inp of document.querySelectorAll('input[type=file]')){
+ const box=inp.closest('label');if(!box||box.closest('.drop'))continue;
+ if(!box.title)box.title="파일을 여기로 끌어다 놓아도 됩니다";
+ box.addEventListener('dragover',e=>{if(!e.dataTransfer?.types?.includes('Files'))return;e.preventDefault();box.style.outline='2px dashed #1f6feb';box.style.outlineOffset='2px'});
+ box.addEventListener('dragleave',()=>{box.style.outline=''});
+ box.addEventListener('drop',e=>{
+  box.style.outline='';const fs=e.dataTransfer?.files;if(!fs||!fs.length)return;e.preventDefault();
+  if(inp.disabled)return;
+  const dt=new DataTransfer();for(const f of inp.multiple?fs:[fs[0]])dt.items.add(f);
+  inp.files=dt.files;inp.dispatchEvent(new Event('change',{bubbles:true}));
+ });
+}
 
 loadEmbedded();
 clearCalc();render();page("home");
